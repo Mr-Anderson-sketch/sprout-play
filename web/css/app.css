@@ -1,0 +1,128 @@
+/* Sprout web (HTML-first build). Design canvas 1280x800, scaled to the window. Tokens from the design brief. */
+:root{
+  --cream:#FBF7EE; --cream-2:#F3EDDD; --sage:#DCEBD5; --sage-2:#C9E2B8; --mist:#E8F1F8; --ink:#2B2F4A; --ink-soft:#5F6484;
+  --leaf:#3FA45A; --leaf-dark:#2E7D44; --sky:#3E8FD8; --mango:#F5A524; --mango-dark:#C27E12; --berry:#E8534A; --grape:#8A5CD1;
+  --sun:#FFCB45; --wood:#C69B50; --wood-light:#D7B46A; --wood-dark:#A67C3A; --line:#E3DCC9;
+  --ui:"Fredoka","Nunito",system-ui,sans-serif; --letters:"Andika","Fredoka",sans-serif;
+}
+html,body{margin:0;height:100%;background:#E9E3D3;overflow:hidden;font-family:var(--ui);color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:800px;overflow:hidden;background:var(--cream);transform-origin:center center;transform:translate(-50%,-50%);box-shadow:0 20px 60px rgba(43,47,74,.25)}
+.screen{position:absolute;inset:0}
+img{-webkit-user-drag:none;user-select:none}
+
+/* ---------- shared ---------- */
+.rbtn{position:absolute;width:78px;height:78px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;box-shadow:0 6px 0 var(--line),0 10px 20px rgba(43,47,74,.15);cursor:pointer;font-family:var(--ui);color:var(--ink);z-index:5}
+.rbtn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.rbtn svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.rbtn .ring{position:absolute;inset:-6px;border-radius:50%;border:6px solid transparent;border-top-color:var(--mango);opacity:0;transition:opacity .2s}
+.rbtn.holding .ring{opacity:1;animation:spin 2s linear forwards}
+@keyframes spin{to{transform:rotate(720deg)}}
+.slab{position:absolute;padding:20px 44px;border-radius:999px;background:var(--leaf);color:#fff;font:600 32px/1 var(--ui);border:0;box-shadow:0 7px 0 var(--leaf-dark),0 12px 22px rgba(43,47,74,.2);cursor:pointer;z-index:4}
+.slab:active{transform:translateY(5px);box-shadow:0 2px 0 var(--leaf-dark)}
+.slab.mango{background:var(--mango);box-shadow:0 7px 0 var(--mango-dark),0 12px 22px rgba(43,47,74,.2)}
+.title-sign{position:absolute;left:40px;top:32px;padding:12px 26px;background:linear-gradient(var(--wood-light),var(--wood));border-radius:16px;box-shadow:0 6px 0 var(--wood-dark),0 10px 20px rgba(43,47,74,.18);font:600 34px/1 var(--ui);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15);letter-spacing:.02em}
+
+/* Pip */
+.pip{position:absolute;transform-origin:50% 100%;cursor:pointer;z-index:3}
+.pip img{display:block;height:100%;width:auto;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+.pip.talking img{animation:talk .36s ease-in-out infinite}
+.pip.happy img{animation:hop .5s ease-in-out 2}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}
+@keyframes talk{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-5px) scaleY(1.025)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px)}}
+.friend{position:absolute;z-index:2;cursor:pointer;transform-origin:50% 100%}
+.friend img{display:block;height:100%;width:auto;animation:breathe 3.6s ease-in-out infinite}
+.friend.bob img{animation:hop .5s ease-in-out 2}
+.bubble{position:absolute;max-width:400px;background:#fff;color:var(--ink);font:500 28px/1.25 var(--ui);padding:16px 24px;border-radius:24px;box-shadow:0 8px 24px rgba(43,47,74,.15);z-index:3;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.bubble.show{opacity:1;transform:none}
+.bubble::after{content:"";position:absolute;left:34px;bottom:-15px;border:16px solid transparent;border-top-color:#fff;border-bottom:0}
+
+/* ---------- home map ---------- */
+.home{background:url(../../assets/clean/scene-home.jpg) center/cover no-repeat}
+.station{position:absolute;width:160px;height:170px;transform:translate(-50%,-100%);cursor:pointer;z-index:2}
+.station .plot{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:170px;height:60px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,#CFE5BE,#B4D4A8 65%,rgba(180,212,168,0) 72%)}
+.station .post{position:absolute;left:50%;bottom:26px;width:16px;height:60px;margin-left:-8px;background:linear-gradient(90deg,#B98D45,var(--wood) 50%,var(--wood-dark));border-radius:4px}
+.station .sign{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);width:120px;height:96px;background:linear-gradient(var(--wood-light),var(--wood));border-radius:18px;box-shadow:0 6px 0 var(--wood-dark),0 10px 18px rgba(43,47,74,.2);display:grid;place-items:center}
+.station .sign img{width:84px;height:84px;object-fit:contain;transform:translateY(2px)}
+.station .sign .num{font:600 44px/1 var(--ui);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.station .sign .letter{font:400 60px/1 var(--letters);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.station .name{position:absolute;top:100%;margin-top:-8px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 21px/1 var(--ui);color:#fff;background:rgba(43,47,74,.6);padding:7px 14px;border-radius:999px}
+.station.locked{filter:saturate(.5);opacity:.78}
+.station.current .sign{animation:bob 1.7s ease-in-out infinite}
+.station.current .plot{box-shadow:0 0 0 7px rgba(255,203,69,.55)}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-10px)}}
+.stickerbtn{right:140px;top:32px}.grownbtn{right:40px;top:32px}
+
+/* ---------- lesson ---------- */
+.lesson{background:var(--cream)}
+.lesson .hills{position:absolute;left:0;right:0;bottom:0;height:230px;background:
+  radial-gradient(ellipse 58% 100% at 18% 100%,var(--sage) 60%,transparent 61%),
+  radial-gradient(ellipse 70% 92% at 78% 100%,#D3E6CB 60%,transparent 61%),
+  radial-gradient(ellipse 50% 60% at 48% 100%,#E3EEDB 60%,transparent 61%)}
+.progress{position:absolute;top:50px;left:50%;transform:translateX(-50%);display:flex;gap:16px;z-index:4}
+.progress i{width:24px;height:24px;border-radius:50%;background:#E7E0CF;display:block}
+.progress i.done{background:var(--leaf)}.progress i.now{background:var(--sun);box-shadow:0 0 0 6px rgba(255,203,69,.35)}
+.card{position:absolute;width:300px;height:262px;border-radius:28px;background:#fff;box-shadow:0 10px 30px rgba(43,47,74,.12);display:grid;place-items:center;overflow:hidden;z-index:2;transition:transform .35s}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .q{font:600 120px/1 var(--ui);color:var(--line)}
+.card.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.blocks{position:absolute;display:flex;align-items:flex-end;z-index:2;transition:gap .5s}
+.block{position:relative;width:150px;height:170px;background:url(../../assets/props/block.png) center/contain no-repeat;display:grid;place-items:center;cursor:pointer;transition:transform .25s,filter .25s,opacity .25s}
+.block span{font:400 96px/1 var(--letters);transform:translateY(12px)}
+.block.vowel span{color:var(--berry)}.block.cons span{color:var(--sky)}.block.num span{color:var(--ink)}
+.block.glow{filter:drop-shadow(0 0 16px var(--sun)) drop-shadow(0 0 4px var(--sun))}
+.block.lit{animation:lit .6s ease-in-out 2}
+.block.hint{animation:wobble .5s ease-in-out 2}
+.block.used{opacity:.35;pointer-events:none}
+.block.pressed{transform:scale(.93)}
+.slot{width:150px;height:170px;border-radius:28px;border:5px dashed #D9D0BC;display:grid;place-items:center;box-sizing:border-box}
+.slot.lit{border-color:var(--sun);background:rgba(255,203,69,.18)}
+.choices{position:absolute;display:flex;gap:26px;z-index:2}
+.pic{width:230px;height:200px;border-radius:24px;background:#fff;box-shadow:0 8px 20px rgba(43,47,74,.12);overflow:hidden;cursor:pointer;transition:transform .2s,opacity .2s}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic.used{opacity:.35;pointer-events:none}
+.pic.pressed,.block.pressed{transform:scale(.94)}
+.bridge{position:absolute;width:540px;height:92px;border-radius:999px;background:#fff;box-shadow:inset 0 3px 10px rgba(43,47,74,.12);z-index:2}
+.bridge .track{position:absolute;left:46px;right:46px;top:50%;height:10px;margin-top:-5px;border-radius:5px;background:var(--line)}
+.bridge .knob{position:absolute;left:8px;top:8px;width:76px;height:76px;border-radius:50%;background:var(--mango);box-shadow:0 6px 0 var(--mango-dark);display:grid;place-items:center;cursor:grab;touch-action:none}
+.bridge .knob svg{width:38px;height:38px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.bridge.done .knob{background:var(--leaf);box-shadow:0 6px 0 var(--leaf-dark)}
+/* show her the push: a faint ghost knob slides along the track (the real knob stays still, so it is easy to grab); Sun glow when she has gone idle */
+.bridge .knob{z-index:1}
+.bridge.nudge::after{content:"";position:absolute;left:8px;top:8px;width:76px;height:76px;border-radius:50%;background:var(--mango);opacity:0;pointer-events:none;animation:ghost 2.4s ease-in-out infinite}
+.bridge .knob.glow{box-shadow:0 6px 0 var(--mango-dark),0 0 0 10px rgba(255,203,69,.55)}
+@keyframes ghost{0%{transform:translateX(0);opacity:0}15%{opacity:.4}70%{transform:translateX(448px);opacity:.4}85%,100%{transform:translateX(448px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bridge.nudge::after{animation:none}}
+.wordline{position:absolute;font:400 72px/1 var(--letters);color:var(--ink);z-index:2;letter-spacing:.04em}
+.wordline b{font-weight:400;color:var(--berry)}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes lit{0%,100%{filter:none}50%{filter:drop-shadow(0 0 18px var(--sun)) brightness(1.08)}}
+
+/* ---------- sticker + book + grown-ups ---------- */
+.sticker{background:radial-gradient(circle at 50% 40%,#FFF4CF,var(--cream) 60%)}
+/* centred with a margin, not translateX: the pop animation's transform would otherwise throw the card 210 px right while it plays */
+.sticker .big{position:absolute;left:50%;top:120px;margin-left:-210px;width:420px;height:366px;border-radius:40px;background:#fff;box-shadow:0 20px 50px rgba(43,47,74,.18);overflow:hidden;animation:pop .6s ease-out;cursor:pointer}
+.sticker .big.tapped,.book .cell.tapped{animation:tap-pop .4s ease-out}
+@keyframes tap-pop{0%{transform:scale(1)}40%{transform:scale(.93)}75%{transform:scale(1.06)}100%{transform:scale(1)}}
+.sticker .big img{width:100%;height:100%;object-fit:cover}
+.sticker .word{position:absolute;left:50%;top:510px;transform:translateX(-50%);font:400 96px/1 var(--letters)}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:14px;height:22px;border-radius:4px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(860px) rotate(540deg);opacity:.2}}
+.book{background:var(--cream)}
+.book .grid{position:absolute;left:120px;right:120px;top:140px;bottom:60px;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;align-content:start}
+.book .cell{height:170px;border-radius:22px;background:#fff;box-shadow:0 6px 18px rgba(43,47,74,.1);overflow:hidden;display:grid;place-items:center}
+.book .cell img{width:100%;height:100%;object-fit:cover}
+.book .cell:not(.empty){cursor:pointer}
+.book .cell.empty{background:var(--cream-2);box-shadow:none;border:4px dashed var(--line)}
+.book .cell .w{position:absolute;bottom:6px;font:400 26px/1 var(--letters);background:rgba(255,255,255,.85);padding:2px 10px;border-radius:999px}
+.grown{background:var(--mist)}
+.panel{position:absolute;left:160px;right:160px;top:130px;bottom:70px;background:#fff;border-radius:30px;box-shadow:0 20px 50px rgba(43,47,74,.15);padding:40px 48px;box-sizing:border-box;font:500 24px/1.4 var(--ui);color:var(--ink-soft);display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-content:start}
+.panel h2{grid-column:1/-1;margin:0;font:600 36px/1 var(--ui);color:var(--ink)}
+.panel .row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.panel .seg{display:flex;background:var(--cream-2);border-radius:999px;padding:4px}
+.panel .seg button{border:0;background:transparent;font:600 20px/1 var(--ui);padding:10px 16px;border-radius:999px;cursor:pointer;color:var(--ink-soft)}
+.panel .seg button.on{background:var(--leaf);color:#fff}
+.panel .danger{color:var(--berry)}
